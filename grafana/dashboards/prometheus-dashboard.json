@@ -1,0 +1,12 @@
+{
+  "title": "Mock Service - Prometheus Metrics",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {"type":"timeseries","title":"API requests per second","gridPos":{"x":0,"y":0,"w":12,"h":8},"targets":[{"datasource":{"type":"prometheus","uid":"Prometheus"},"expr":"sum(rate(api_requests_total[1m])) by (endpoint)","legendFormat":"{{endpoint}}"}]},
+    {"type":"timeseries","title":"API response time p95","gridPos":{"x":12,"y":0,"w":12,"h":8},"targets":[{"datasource":{"type":"prometheus","uid":"Prometheus"},"expr":"histogram_quantile(0.95, sum(rate(api_response_time_seconds_bucket[1m])) by (le, endpoint))","legendFormat":"{{endpoint}}"}]},
+    {"type":"timeseries","title":"Container CPU usage","gridPos":{"x":0,"y":8,"w":12,"h":8},"targets":[{"datasource":{"type":"prometheus","uid":"Prometheus"},"expr":"sum(rate(container_cpu_usage_seconds_total{name!=''}[1m])) by (name)","legendFormat":"{{name}}"}]},
+    {"type":"timeseries","title":"Container memory usage","gridPos":{"x":12,"y":8,"w":12,"h":8},"targets":[{"datasource":{"type":"prometheus","uid":"Prometheus"},"expr":"container_memory_usage_bytes{name!=''}","legendFormat":"{{name}}"}]}
+  ]
+}
